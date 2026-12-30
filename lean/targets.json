@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "e357c138ac19d4a91fcd3b79e2e00207e3fe260179fd17d5cd4a67f201688d04",
-      "source": {
-        "revision": "d64d1c877b2d3686ec93800707ce24e4633c3b11",
-        "path": "README.md",
-        "sha256": "621d458837fd636b0aa62c07ea22cf826bf8b23fd1970e07a65c26d3ffe0f6df",
-        "authors": [
-          "Felix Huber"
-        ],
-        "locator": "OEIS A394957, revision fifteen, lines two through eleven and fourteen. Finite classification, defect and gap bounds through row one thousand.",
-        "prior_credit": "Felix Huber stated the finite observation and full conjecture. The Lean reduction by PieLord757 gives the listed direction, and Jakeybakeypants proves necessity through row four hundred."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $n\\ge 0$ put $h=\\lfloor n/2\\rfloor$ and $B_k=\\binom{n}{k}$. The distinct entries in row $n$ of Pascal's triangle are $B_0,\\ldots,B_h$. Form the set\n$$S_n=\\{B_i+B_j:0\\le i\\le j\\le h\\},\\qquad M_n=\\binom{h+2}{2}.$$\nA pair may use the same entry twice. Each pair is unordered and each sum is counted only once. There are $M_n$ pairs.\n\nLet $$L=\\{6,7,19,52\\}\\cup\\{d^2-t:d\\in\\mathbb Z,\\ d\\ge4,\\ t\\in\\{2,3,4\\}\\}.$$ Check the following observations for every $0\\le n\\le1000$.\n\nIf $n\\in L$ then $|S_n|=M_n-1$. Otherwise $|S_n|=M_n$.\n\nWhenever $i<r\\le s<j\\le h$ and $B_i+B_j=B_r+B_s$, the indices satisfy $r-i\\le3,\\ s-r\\le1,\\ j-s\\le2$.",
@@ -35,7 +23,43 @@
           "title": "帕斯卡三角形行内两两求和的精确缺陷与下标间距",
           "value": "核验第一千行及以前的精确缺陷和下标间距界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Row zero has one pair and one sum. The doubled coefficient case is permitted for equal indices.",
+        "correspondence": {
+          "conclusion": "For each integer $n\\ge 0$ put $h=\\lfloor n/2\\rfloor$ and $B_k=\\binom{n}{k}$. The distinct entries in row $n$ of Pascal's triangle are $B_0,\\ldots,B_h$. Form the set\n$$S_n=\\{B_i+B_j:0\\le i\\le j\\le h\\},\\qquad M_n=\\binom{h+2}{2}.$$\nA pair may use the same entry twice. Each pair is unordered and each sum is counted only once. There are $M_n$ pairs.\n\nLet $$L=\\{6,7,19,52\\}\\cup\\{d^2-t:d\\in\\mathbb Z,\\ d\\ge4,\\ t\\in\\{2,3,4\\}\\}.$$ Check the following observations for every $0\\le n\\le1000$.\n\nIf $n\\in L$ then $|S_n|=M_n-1$. Otherwise $|S_n|=M_n$.\n\nWhenever $i<r\\le s<j\\le h$ and $B_i+B_j=B_r+B_s$, the indices satisfy $r-i\\le3,\\ s-r\\le1,\\ j-s\\le2$.",
+          "correspondence": "The cardinality compares against the triangular number of admissible pairs, and the listed rows use the exact exceptions and offsets.",
+          "definitions": "The same lower-half multiset representatives admit both equal and distinct coefficient indices. The image is a finite set.",
+          "hypotheses": "Rows and indices are natural numbers. The square witness is at least four. Collisions use nested index order.",
+          "reviewer": "site-review-jorHIDzsOxbwg2xv7bhOgNPvae603YpCLI0-tOciRcE",
+          "scope": "Natural rows through one thousand, inclusive.",
+          "source_statement": "Numbers k for which the pairwise sumset of the distinct binomial coefficients in row k of Pascal's triangle is not maximal.\nAll terms of A028347, A028872 and A008865 from their 3rd terms onward belong to this sequence.\nThe three infinite quadratic families arise from local collisions among binomial coefficients. The family d^2 - 4 comes from binomial(n, m - 2) + binomial(n, m + 2) = 2*binomial(n, m); the families d^2 - 3 and d^2 - 2 are obtained from this by Pascal propagation.\nBesides 6, 7 and the three quadratic families, the only additional known terms are 19 and 52. The sporadic term 19 arises from binomial(19, 4) + binomial(19, 7) = 2*binomial(19, 6). The sporadic term 52 arises from binomial(52, 16) + binomial(52, 21) = binomial(52, 19) + binomial(52, 20).\nComputations for all n <= 1000 found no further terms.\nEvery collision binomial(n, i) + binomial(n, j) = binomial(n, r) + binomial(n, s) with i < r <= s < j <= floor(n/2) corresponds to an equality of two disjoint block sums of Delta(k) = binomial(n, k + 1) - binomial(n, k). Experimentally, in all collisions found up to n <= 1000 one has r - i <= 3, s - r <= 1 and j - s <= 2.\nFor all n <= 1000, the defect binomial(floor(n/2) + 2, 2) - #{binomial(n, i) + binomial(n, j) : 0 <= i <= j <= floor(n/2)} is either 0 or 1, and is 1 exactly for the terms of this sequence up to this bound.\nConjecture: The sequence is {6, 7, 19, 52} union {d^2 - 4, d^2 - 3, d^2 - 2 : d >= 4}, sorted increasingly."
+        },
+        "dependencies": "Uses finite products, natural binomial coefficients and finset image cardinality.",
+        "domains": "Rows, coefficients, pairs and cardinalities use natural numbers.",
+        "evidence": {
+          "audit_sha256": "e425119524272e46bdc6be39c65c18634b26ba1db8fb1114c28fa8777de67e46",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dffd32d2f0a4bd58491bea5daab0f88addc71e135b4cf665cec408b7ab7b233d"
+        },
+        "nonvacuity": "Row six has equal sums from the pairs zero three and one two.",
+        "preparer": "site-publication-d64d1c877b2d3686ec93800707ce24e4633c3b11",
+        "reviewer": "site-review-jorHIDzsOxbwg2xv7bhOgNPvae603YpCLI0-tOciRcE",
+        "source_sha256": "621d458837fd636b0aa62c07ea22cf826bf8b23fd1970e07a65c26d3ffe0f6df",
+        "target_digest": "e357c138ac19d4a91fcd3b79e2e00207e3fe260179fd17d5cd4a67f201688d04"
+      },
+      "source": {
+        "authors": [
+          "Felix Huber"
+        ],
+        "locator": "OEIS A394957, revision fifteen, lines two through eleven and fourteen. Finite classification, defect and gap bounds through row one thousand.",
+        "path": "README.md",
+        "prior_credit": "Felix Huber stated the finite observation and full conjecture. The Lean reduction by PieLord757 gives the listed direction, and Jakeybakeypants proves necessity through row four hundred.",
+        "revision": "d64d1c877b2d3686ec93800707ce24e4633c3b11",
+        "sha256": "621d458837fd636b0aa62c07ea22cf826bf8b23fd1970e07a65c26d3ffe0f6df"
+      },
+      "state": "ready",
+      "target_digest": "e357c138ac19d4a91fcd3b79e2e00207e3fe260179fd17d5cd4a67f201688d04"
     }
   }
 }

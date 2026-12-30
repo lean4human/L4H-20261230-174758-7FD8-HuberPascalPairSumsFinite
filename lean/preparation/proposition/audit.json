@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Row zero has the representative one at index zero. Row seven ends at index three. The collision at row seven uses the double at index two. Row zero has only the doubled entry.",
+      "clause": "pair-domain",
+      "conclusion": "Each distinct row coefficient has one representative in the half row by symmetry and strict increase. The filtered pairs enumerate exactly the unordered pairs with repetitions.",
+      "definitions": "Natural division by two computes the required floor in the half-row bound. The filtered Cartesian square retains pairs whose first index is no larger than the second.",
+      "dependencies": "Reflection of binomial coefficients and strict increase to the midpoint justify using just this interval. The half row comprises distinct coefficients, so index pairs encode value pairs without additional identifications.",
+      "hypotheses": "The domain includes zero and uses no additional even-row restriction. Equality of the indices is permitted and supplies pairs with a repeated binomial entry.",
+      "nonvacuity": "The half-row index set is nonempty in every row because zero belongs to it. The diagonal pair at index zero is present for every row, including the smallest row.",
+      "quantifiers": "Each natural row uses every index from zero through its own integer midpoint. Each pair has both indices in the same half row and is tested once in weak order.",
+      "scope_and_credit": "The half-row restriction is given explicitly in lines ten and eleven of Huber’s edition. Line eleven of the fixed record explicitly shows the weak order on the summands.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row six the pairs with indices zero and three, and one and two, both contribute 21 only once.",
+      "clause": "sumset",
+      "conclusion": "The cardinality measures the distinct sums rather than the number of pairs that realize them.",
+      "definitions": "The image takes the sum of the two natural binomial coefficients and counts each distinct image value once.",
+      "dependencies": "Finset image removes repeated values while Nat.choose supplies the stated coefficients.",
+      "hypotheses": "The pair ordering and midpoint bounds hold before applying addition.",
+      "nonvacuity": "The duplicated-index pair at row zero contributes the single sum two.",
+      "quantifiers": "For each natural row, the image runs over precisely all of its filtered ordered index representatives.",
+      "scope_and_credit": "Lines five and eleven define this image set and the cardinality measured by Huber.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At six and seven the two repeated sums are 21 and 42 respectively.",
+      "clause": "listed",
+      "conclusion": "All four values are included in the tested list independently of the infinite families.",
+      "definitions": "The finite disjunction contains exactly six, seven, nineteen and fifty-two.",
+      "dependencies": "The bounded word-for-word computation and the displayed explicit witnesses verify the isolated cases.",
+      "hypotheses": "No square-root parameter is needed to enter via one of the four fixed rows.",
+      "nonvacuity": "Rows nineteen and fifty-two have exact equalities giving two distinct witnessing pairs.",
+      "quantifiers": "Each natural row is compared with the four fixed exceptional values.",
+      "scope_and_credit": "The isolated values are specified in lines eight and fourteen of the fixed entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter four the generated rows are twelve, thirteen and fourteen. The square sixteen contributes rows twelve, thirteen and fourteen, with fifteen outside the branch.",
+      "clause": "families",
+      "conclusion": "Membership through this branch means lying immediately before a qualifying square by one of three offsets. The additive equalities encode exactly the three specified square offsets.",
+      "definitions": "The parameter is at least four and its square is used in each of the three alternatives. The three alternatives add two, three or four to the row number and compare with the square.",
+      "dependencies": "Natural roots at least four represent exactly the positive integer parameters required by the source. Using addition to the row avoids any possible natural-number subtraction truncation.",
+      "hypotheses": "The cutoff excludes the earlier squares from the family branches, leaving small listed rows explicit. The parameter restriction makes all three square-minus-offset row numbers nonnegative.",
+      "nonvacuity": "The family branch begins with explicit collisions at all three of its first rows. Each of the three source identities has a witnessing row at the first qualifying parameter.",
+      "quantifiers": "A single natural d is existentially chosen for membership in a quadratic family. For a row in a quadratic branch one of the three offset equalities must hold for the same witness.",
+      "scope_and_credit": "Lines six, seven and fourteen give the families and their starting parameter. The three offsets are stated explicitly in lines seven and fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first row has no loss and row one thousand has no loss; row 959 is the final listed entry in range.",
+      "clause": "limit",
+      "conclusion": "The equality conditions and gap bound are asserted for the entire specified interval.",
+      "definitions": "The finite bound applies to the row number, rather than to the pair indices or the coefficients.",
+      "dependencies": "An exact enumeration checked all pairs through the midpoint separately for each of the 1,001 rows.",
+      "hypotheses": "The lower bound of zero follows from the natural-number domain.",
+      "nonvacuity": "The bounded interval includes both regular and defective rows and equalities with repeated inner indices.",
+      "quantifiers": "All natural rows at or below one thousand are tested, including both endpoints.",
+      "scope_and_credit": "Lines nine through eleven state the source range and its empirical status.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row six has capacity ten and size nine. Row 959 is the last defective row in the finite replay.",
+      "clause": "defect",
+      "conclusion": "The cardinality is exactly one below capacity at each listed row, not merely strictly below it.",
+      "definitions": "The sum count plus one equals the capacity, which expresses a unit deficit without subtraction.",
+      "dependencies": "The image cardinality is obtained by recording every distinct sum once and counting the lost pair values.",
+      "hypotheses": "Membership is the disjunction of the four isolated values and the three square offsets.",
+      "nonvacuity": "All 88 listed rows in range show one unit of defect in the independent computation.",
+      "quantifiers": "Each listed natural row in the finite range is tested for exact defect one.",
+      "scope_and_credit": "Line eleven reports unit defect exactly on the sequence terms through one thousand.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row zero has one pair value and no defect. Row one thousand is another unlisted endpoint.",
+      "clause": "full",
+      "conclusion": "There is no duplicated sum when a row in the range is not listed.",
+      "definitions": "Full capacity means equality between the distinct image size and the number of unordered pairs.",
+      "dependencies": "Enumeration of all weakly ordered pairs supplies the complete finite exclusion in the stated range.",
+      "hypotheses": "The premise negates every one of the four isolated cases and all three square branches.",
+      "nonvacuity": "The independent computation found 913 rows without a defect in the inclusive range.",
+      "quantifiers": "Each row outside the list but within the finite upper bound is tested.",
+      "scope_and_credit": "Lines nine and eleven report no further cases in the computed interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row fifty-two reaches the first bound and has middle gap one. Row thirty-two has last gap two.",
+      "clause": "gaps",
+      "conclusion": "The first gap is at most three, the middle at most one and the last at most two.",
+      "definitions": "The gaps are the differences across consecutive positions in the four-index ordering.",
+      "dependencies": "The check consumes all opposed pairs with the same sum rather than only the originally printed examples.",
+      "hypotheses": "The ordering places each subtrahend at or below the minuend, so natural subtraction has the intended value.",
+      "nonvacuity": "All three upper limits occur in the replay with actual collisions in the original domain.",
+      "quantifiers": "The three bounds hold simultaneously for every normalized collision through row one thousand.",
+      "scope_and_credit": "Line ten states the three observed inequalities, including the zero middle gap case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dffd32d2f0a4bd58491bea5daab0f88addc71e135b4cf665cec408b7ab7b233d",
+  "repository": "lean4human/L4H-20261230-174758-7FD8-HuberPascalPairSumsFinite",
+  "reviewer_operation": "site-review-jorHIDzsOxbwg2xv7bhOgNPvae603YpCLI0-tOciRcE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Exact enumeration independently checked 1,001 rows and 42,042,751 weakly ordered index pairs. There were 88 deficient rows, each of defect one, and no off-list collision. The last defect was row 959. The largest gaps were three, one and two. The argument of the cited earlier result stops at row 400 and proves necessity only. The frozen Lean statement matches both of the source’s observations and typechecked. The exact supplied Lean and manuscript digests were checked. Both language versions retain the same half-row convention, cutoff or unrestricted domain, and arithmetic conditions.",
+  "source_digest": "621d458837fd636b0aa62c07ea22cf826bf8b23fd1970e07a65c26d3ffe0f6df",
+  "target_id": "proposition"
+}
