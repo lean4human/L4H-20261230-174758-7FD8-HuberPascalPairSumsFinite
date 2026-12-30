@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-174758-7FD8-HuberPascalPairSumsFinite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "e357c138ac19d4a91fcd3b79e2e00207e3fe260179fd17d5cd4a67f201688d04",
+      "source": {
+        "revision": "d64d1c877b2d3686ec93800707ce24e4633c3b11",
+        "path": "README.md",
+        "sha256": "621d458837fd636b0aa62c07ea22cf826bf8b23fd1970e07a65c26d3ffe0f6df",
+        "authors": [
+          "Felix Huber"
+        ],
+        "locator": "OEIS A394957, revision fifteen, lines two through eleven and fourteen. Finite classification, defect and gap bounds through row one thousand.",
+        "prior_credit": "Felix Huber stated the finite observation and full conjecture. The Lean reduction by PieLord757 gives the listed direction, and Jakeybakeypants proves necessity through row four hundred."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 0$ put $h=\\lfloor n/2\\rfloor$ and $B_k=\\binom{n}{k}$. The distinct entries in row $n$ of Pascal's triangle are $B_0,\\ldots,B_h$. Form the set\n$$S_n=\\{B_i+B_j:0\\le i\\le j\\le h\\},\\qquad M_n=\\binom{h+2}{2}.$$\nA pair may use the same entry twice. Each pair is unordered and each sum is counted only once. There are $M_n$ pairs.\n\nLet $$L=\\{6,7,19,52\\}\\cup\\{d^2-t:d\\in\\mathbb Z,\\ d\\ge4,\\ t\\in\\{2,3,4\\}\\}.$$ Check the following observations for every $0\\le n\\le1000$.\n\nIf $n\\in L$ then $|S_n|=M_n-1$. Otherwise $|S_n|=M_n$.\n\nWhenever $i<r\\le s<j\\le h$ and $B_i+B_j=B_r+B_s$, the indices satisfy $r-i\\le3,\\ s-r\\le1,\\ j-s\\le2$.",
+          "title": "Exact defects and index gaps for Pascal row sums",
+          "value": "Verify exact deficiencies and gap bounds through row one thousand."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，令 $h=\\lfloor n/2\\rfloor$，$B_k=\\binom{n}{k}$。杨辉三角第 $n$ 行的互异系数为 $B_0,\\ldots,B_h$。记\n$$S_n=\\{B_i+B_j:0\\le i\\le j\\le h\\},\\qquad M_n=\\binom{h+2}{2}.$$\n可以把同一个系数与自身相加。数对不计顺序，相同的和只计一次。这样的数对共有 $M_n$ 个。\n\n令 $$L=\\{6,7,19,52\\}\\cup\\{d^2-t:d\\in\\mathbb Z,\\ d\\ge4,\\ t\\in\\{2,3,4\\}\\}.$$ 请核验以下两项观察对每个 $0\\le n\\le1000$ 是否都成立。\n\n若 $n\\in L$，则 $|S_n|=M_n-1$。其余各行都有 $|S_n|=M_n$。\n\n只要 $i<r\\le s<j\\le h$ 且 $B_i+B_j=B_r+B_s$，就有 $r-i\\le3,\\ s-r\\le1,\\ j-s\\le2$。",
+          "title": "帕斯卡三角形行内两两求和的精确缺陷与下标间距",
+          "value": "核验第一千行及以前的精确缺陷和下标间距界。"
+        }
+      }
+    }
+  }
 }
